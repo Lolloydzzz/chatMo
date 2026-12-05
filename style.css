@@ -125,10 +125,6 @@ dialog .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-html,body{height:100dvh}
-#app{height:100dvh}
-@media(max-width:760px){#chat{height:100dvh}}
-
 .btn.facebook{background:#1877f2;color:#fff}
 .btn.facebook:hover{background:#166fe0}
 .f{font-weight:800;font-size:18px;margin-right:8px}
