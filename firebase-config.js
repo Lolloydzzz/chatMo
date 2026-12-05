@@ -1,5 +1,5 @@
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
+  apiKey: "AIzaSyDkQh-5nkUbecJKVxcra_mVvcyMwzk0z_k",
   authDomain: "chatmo-d1a17.firebaseapp.com",
   projectId: "chatmo-d1a17",
   storageBucket: "chatmo-d1a17.firebasestorage.app",
