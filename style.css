@@ -124,3 +124,7 @@ dialog .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
   .msg:not(.out) .acts,.out .acts{margin:2px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html,body{height:100dvh}
+#app{height:100dvh}
+@media(max-width:760px){#chat{height:100dvh}}
