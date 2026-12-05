@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatMo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIGN IN -->
+<section id="auth">
+  <div class="auth-card">
+    <div class="logo">Chat<b>Mo</b></div>
+    <p class="sub">Chat with your friends. Slap them too.</p>
+
+    <div id="authChoose">
+      <h2>How do you want to sign in?</h2>
+      <button class="btn google" id="btnGoogle"><span class="g">G</span> Continue with Google</button>
+      <button class="btn ghost" id="btnPhone">Use phone number and password</button>
+    </div>
+
+    <form id="googleForm" class="hidden">
+      <h2>Google sign in</h2>
+      <p class="note">Demo only: type the name you want to use.</p>
+      <input id="gName" placeholder="Your name" required maxlength="24">
+      <button class="btn">Continue</button>
+      <button type="button" class="link back">Back</button>
+    </form>
+
+    <form id="phoneForm" class="hidden">
+      <h2 id="phoneTitle">Sign in</h2>
+      <input id="pName" class="hidden" placeholder="Your name" maxlength="24">
+      <input id="pUser" class="hidden" placeholder="Username (friends find you with this)" maxlength="20">
+      <input id="pPhone" type="tel" placeholder="Phone number" required>
+      <input id="pPass" type="password" placeholder="Password" required minlength="6">
+      <button class="btn" id="phoneSubmit">Sign in</button>
+      <button type="button" class="link" id="toggleMode">New here? Create an account</button>
+      <button type="button" class="link back">Back</button>
+    </form>
+    <p id="authErr" class="err"></p>
+  </div>
+</section>
+
+<!-- APP -->
+<main id="app" class="hidden">
+  <aside id="side">
+    <header class="side-top">
+      <button class="me" id="meBtn" title="Your profile"></button>
+      <h1>Chats</h1>
+      <button class="icon" id="themeBtn" title="Switch theme">◐</button>
+      <button class="icon" id="groupBtn" title="New group">＋</button>
+    </header>
+    <div id="notes" class="notes"></div>
+    <nav class="tabs">
+      <button data-tab="chats" class="on">Chats</button>
+      <button data-tab="friends">Friends</button>
+    </nav>
+    <div id="list" class="list"></div>
+  </aside>
+
+  <section id="chat">
+    <div id="empty" class="empty">Pick a friend to start chatting.</div>
+    <div id="room" class="hidden">
+      <header class="room-top">
+        <button class="icon" id="backBtn">‹</button>
+        <div id="roomAv" class="av"></div>
+        <div class="grow"><strong id="roomName"></strong><small id="roomSub"></small></div>
+        <button class="btn slap" id="slapBtn">✋ Slap</button>
+      </header>
+      <div id="msgs" class="msgs"></div>
+      <div id="replyBar" class="replybar hidden"><span id="replyText"></span><button class="icon" id="replyX">✕</button></div>
+      <form id="sendForm" class="send">
+        <input id="msgInput" placeholder="Type a message" autocomplete="off">
+        <button class="btn">Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+<script type="module" src="script.js"></script>
+</body>
+</html>
