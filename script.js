@@ -21,7 +21,7 @@ const otherOf=k=>k.slice(2).split('_').find(x=>x!==me.id);
 const nameOf=id=>id===me.id?'You':(friends[id]?.name||'Member');
 
 /* ---------- Sign in ---------- */
-const err=e=>{const m={'auth/popup-closed-by-user':'Sign in was closed.','auth/account-exists-with-different-credential':'That email already has an account with another sign-in method. Use that one instead.','auth/unauthorized-domain':'This website address is not authorized in Firebase.'};$('#authErr').textContent=m[e.code]||e.message};
+const err=e=>{const m={'auth/popup-closed-by-user':'Sign in was closed.','auth/cancelled-popup-request':'Sign in was cancelled. Try again.','auth/account-exists-with-different-credential':'That email already has an account with another sign-in method. Use that one instead.','auth/unauthorized-domain':'This website address is not authorized in Firebase.'};$('#authErr').textContent=m[e.code]||e.message};
 const login=p=>async()=>{$('#authErr').textContent='';try{await signInWithPopup(auth,p)}catch(e){err(e)}};
 $('#btnGoogle').onclick=login(new GoogleAuthProvider());
 $('#btnFacebook').onclick=login(new FacebookAuthProvider());
