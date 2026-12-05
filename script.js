@@ -1,5 +1,5 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,FacebookAuthProvider,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,collection,query,where,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {firebaseConfig} from "./firebase-config.js";
 
@@ -21,30 +21,19 @@ const otherOf=k=>k.slice(2).split('_').find(x=>x!==me.id);
 const nameOf=id=>id===me.id?'You':(friends[id]?.name||'Member');
 
 /* ---------- Sign in ---------- */
-const showAuth=w=>{['authChoose','googleForm','phoneForm'].forEach(i=>$('#'+i).classList.toggle('hidden',i!==w));$('#authErr').textContent=''};
-const err=e=>{const m={'auth/invalid-credential':'Wrong phone number or password.','auth/email-already-in-use':'That number already has an account.','auth/weak-password':'Password needs at least 6 characters.','auth/popup-closed-by-user':'Google sign in was closed.'};$('#authErr').textContent=m[e.code]||e.message;showAuth($('#authChoose').classList.contains('hidden')&&!$('#phoneForm').classList.contains('hidden')?'phoneForm':'authChoose')};
-$('#btnPhone').onclick=()=>showAuth('phoneForm');
-document.querySelectorAll('.back').forEach(b=>b.onclick=()=>showAuth('authChoose'));
-$('#googleForm').remove();
-$('#btnGoogle').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){err(e)}};
-$('#toggleMode').onclick=()=>{signup=!signup;['pName','pUser'].forEach(i=>{$('#'+i).classList.toggle('hidden',!signup);$('#'+i).required=signup});
-  $('#phoneTitle').textContent=$('#phoneSubmit').textContent=signup?'Create account':'Sign in';
-  $('#toggleMode').textContent=signup?'Have an account? Sign in':'New here? Create an account'};
-$('#phoneForm').onsubmit=async e=>{e.preventDefault();
-  const email=$('#pPhone').value.replace(/\D/g,'')+'@chatmo.app',pass=$('#pPass').value;
-  try{
-    if(signup){pending={name:$('#pName').value.trim(),username:$('#pUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'')};await createUserWithEmailAndPassword(auth,email,pass)}
-    else await signInWithEmailAndPassword(auth,email,pass);
-  }catch(e){pending=null;err(e)}};
+const err=e=>{const m={'auth/popup-closed-by-user':'Sign in was closed.','auth/account-exists-with-different-credential':'That email already has an account with another sign-in method. Use that one instead.','auth/unauthorized-domain':'This website address is not authorized in Firebase.'};$('#authErr').textContent=m[e.code]||e.message};
+const login=p=>async()=>{$('#authErr').textContent='';try{await signInWithPopup(auth,p)}catch(e){err(e)}};
+$('#btnGoogle').onclick=login(new GoogleAuthProvider());
+$('#btnFacebook').onclick=login(new FacebookAuthProvider());
 
 async function ensureProfile(u){
   const ref=doc(db,'users',u.uid);if((await getDoc(ref)).exists())return;
-  let name=pending?.name||u.displayName||'ChatMo user',un=pending?.username||(u.email||'user').split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'');
+  let name=u.displayName||'ChatMo user',un=((u.email||'').split('@')[0]||name).toLowerCase().replace(/[^a-z0-9_]/g,'')||'user';
   if(!(await getDocs(query(collection(db,'users'),where('username','==',un)))).empty)un+=Math.floor(100+Math.random()*900);
-  await setDoc(ref,{name,username:un,bio:'Hey, I am using ChatMo!',note:'',lastSeen:serverTimestamp()});pending=null;
+  await setDoc(ref,{name,username:un,bio:'Hey, I am using ChatMo!',note:'',lastSeen:serverTimestamp()});
 }
 onAuthStateChanged(auth,async u=>{
-  if(!u){stop();$('#app').classList.add('hidden');$('#auth').classList.remove('hidden');showAuth('authChoose');return}
+  if(!u){stop();$('#app').classList.add('hidden');$('#auth').classList.remove('hidden');$('#authErr').textContent='';return}
   await ensureProfile(u);start(u);
 });
 function stop(){subs.forEach(f=>f());subs=[];Object.values(friendSubs).forEach(f=>f());friendSubs={};msgSub?.();clearInterval(beat);me=null;friends={};groups={};active=null}
