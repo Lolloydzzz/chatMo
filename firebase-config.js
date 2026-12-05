@@ -1,9 +1,8 @@
-// Paste your own values from Firebase Console > Project settings > Your apps > Web app
 export const firebaseConfig = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE",
-  messagingSenderId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "chatmo-d1a17.firebaseapp.com",
+  projectId: "chatmo-d1a17",
+  storageBucket: "chatmo-d1a17.firebasestorage.app",
+  messagingSenderId: "728253346797",
+  appId: "1:728253346797:web:322e019495c9fbd34c6de4"
 };
