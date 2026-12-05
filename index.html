@@ -17,27 +17,8 @@
     <div id="authChoose">
       <h2>How do you want to sign in?</h2>
       <button class="btn google" id="btnGoogle"><span class="g">G</span> Continue with Google</button>
-      <button class="btn ghost" id="btnPhone">Use phone number and password</button>
+      <button class="btn facebook" id="btnFacebook"><span class="f">f</span> Continue with Facebook</button>
     </div>
-
-    <form id="googleForm" class="hidden">
-      <h2>Google sign in</h2>
-      <p class="note">Demo only: type the name you want to use.</p>
-      <input id="gName" placeholder="Your name" required maxlength="24">
-      <button class="btn">Continue</button>
-      <button type="button" class="link back">Back</button>
-    </form>
-
-    <form id="phoneForm" class="hidden">
-      <h2 id="phoneTitle">Sign in</h2>
-      <input id="pName" class="hidden" placeholder="Your name" maxlength="24">
-      <input id="pUser" class="hidden" placeholder="Username (friends find you with this)" maxlength="20">
-      <input id="pPhone" type="tel" placeholder="Phone number" required>
-      <input id="pPass" type="password" placeholder="Password" required minlength="6">
-      <button class="btn" id="phoneSubmit">Sign in</button>
-      <button type="button" class="link" id="toggleMode">New here? Create an account</button>
-      <button type="button" class="link back">Back</button>
-    </form>
     <p id="authErr" class="err"></p>
   </div>
 </section>
